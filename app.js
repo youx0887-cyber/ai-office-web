@@ -362,6 +362,7 @@
     startPolling();
     renderAll();
     if (state.tab === "room") scrollChatToEnd(true);
+    if (state.token) ackDisplayed();
   }
 
   /* ------------------------------------------------------------- polling */
@@ -803,9 +804,8 @@
         return;
       } catch (error) {
         if (error instanceof AuthError) return; /* signOut already showed the login screen */
-        state.token = "";
-        sdel(KEY.token);
-        showLogin(error.message, false);
+        /* 네트워크 문제일 뿐일 수 있으니 토큰은 지우지 않습니다. */
+        showLogin(error.message + " 새로고침하면 다시 시도합니다.", false);
         return;
       }
     }
