@@ -105,10 +105,11 @@ git push -u origin main
 
 ### 2026-12-14 (5자 토론 업그레이드)
 - `app.js` — Esprima 파싱 통과, `styles.css` — tinycss2 140개 규칙 오류 0, `index.html` — html5lib strict 통과
-- Chromium(Playwright) 가짜 릴레이 렌더 — **45개 검사 전부 통과** (`tmp/ui_test5.py`)
+- Chromium(Playwright) 가짜 릴레이 렌더 — **47개 검사 전부 통과** (`tmp/ui_test5.py`)
   - AI 상태 칩 5개·미연결 1개 표시, `4/5` 집계, 대상 선택지 6개와 `미연결` 표기
   - 5자 토론 머리글·발언 배지·`토론 n/5` 칩, 클로드/제미나이/챗지피티 이름·색 구분(5색 모두 다름)
   - 회의 중계 배지·4턴 전송 기존 동작 유지, 지시 탭 전체 전송 시 채팅방 이동
+  - 혼자 붙은 모델(1자)은 `🤝 추가 의견` 머리글로 구분
   - 390px·1280px 가로 스크롤/화면 밖 요소 없음, 콘솔 에러 0
 - 실제 릴레이 응답 스키마 계약 검사 16개 통과 (`tmp/schema_check.py`)
 

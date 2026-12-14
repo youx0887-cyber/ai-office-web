@@ -696,7 +696,8 @@
   /* 5자 토론 묶음: 질문은 한 번만 보여 주고, 누가 말하는지 라벨로 구분합니다. */
   function buildPanelHead(item) {
     var head = el("div", "panel-head");
-    head.appendChild(el("span", "panel-chip", "🤝 " + item.max_turns + "자 토론"));
+    var label = item.max_turns > 1 ? "🤝 " + item.max_turns + "자 토론" : "🤝 추가 의견";
+    head.appendChild(el("span", "panel-chip", label));
     head.appendChild(
       el("span", "panel-topic", item.topic || stripMeetingPrefix(item.message))
     );
