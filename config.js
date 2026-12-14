@@ -8,6 +8,6 @@
  * 2) RELAY_BASE_URL    — Render 웹 서비스 주소 (끝에 / 없이)
  */
 window.AI_OFFICE_CONFIG = {
-  GOOGLE_CLIENT_ID: "YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com",
-  RELAY_BASE_URL: "https://YOUR-RELAY.onrender.com"
+  GOOGLE_CLIENT_ID: "915234675095-4017qsq1ihij13l6on2tul15cgktrcv8.apps.googleusercontent.com",
+  RELAY_BASE_URL: "https://ai-office-relay-8xih.onrender.com"
 };
