@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#14161c" />
     <meta
       name="description"
-      content="피클 AI와 메타 뮤즈가 같은 방에서 답하고 스스로 회의하는 AI 비서실 대시보드"
+      content="피클 AI · 메타 뮤즈 · 클로드 · 제미나이 · 챗지피티가 같은 방에서 답하고 스스로 토론하는 AI 비서실 대시보드"
     />
-    <title>AI 비서실 · 피클 AI + 메타 뮤즈</title>
+    <title>AI 비서실 · 5자 토론 (피클·뮤즈·클로드·제미나이·챗지피티)</title>
     <link rel="stylesheet" href="styles.css" />
     <!-- 공개 값(클라이언트 ID, 릴레이 주소)만 들어 있습니다. -->
     <script src="config.js"></script>
@@ -24,8 +24,8 @@
         <div class="login-mark" aria-hidden="true">🏢</div>
         <h1>AI 비서실</h1>
         <p class="login-sub">
-          피클 AI와 메타 뮤즈가 같은 방에서 답하고,<br />
-          스스로 회의하는 대시보드예요.
+          피클 AI, 메타 뮤즈, 클로드, 제미나이, 챗지피티가<br />
+          같은 방에서 답하고 스스로 토론하는 대시보드예요.
         </p>
         <div id="google-btn" class="google-btn"></div>
         <p id="login-status" class="login-status" role="status"></p>
@@ -61,16 +61,36 @@
         </nav>
       </div>
 
+      <div class="agents-bar">
+        <div class="agents-inner">
+          <span id="agents-label" class="agents-label">연결된 AI</span>
+          <div id="agents-list" class="agents-list" role="list" aria-label="AI 연결 상태">
+            <span class="agent-chip" role="listitem"><i class="dot"></i>🥒 피클</span>
+            <span class="agent-chip" role="listitem"><i class="dot"></i>✨ 뮤즈</span>
+            <span class="agent-chip" role="listitem"><i class="dot"></i>🧠 클로드</span>
+            <span class="agent-chip" role="listitem"><i class="dot"></i>💠 제미나이</span>
+            <span class="agent-chip" role="listitem"><i class="dot"></i>🟢 챗지피티</span>
+          </div>
+        </div>
+      </div>
+
       <main class="main">
         <!-- desk tab -->
         <section id="tab-desk" class="tab-panel is-active" data-panel="desk">
           <div class="panel-inner">
             <article class="card">
               <h2 class="card-title">새 지시</h2>
-              <div class="segmented" role="group" aria-label="대상 선택">
-                <button class="seg is-active" type="button" data-desk-target="muse">메타 뮤즈</button>
-                <button class="seg" type="button" data-desk-target="pickle">피클 AI</button>
-              </div>
+              <label class="target-wrap desk-target">
+                <span>받는 사람</span>
+                <select id="desk-target" class="select">
+                  <option value="all">전체 (5자 토론)</option>
+                  <option value="muse">메타 뮤즈</option>
+                  <option value="pickle">피클 AI</option>
+                  <option value="claude">클로드</option>
+                  <option value="gemini">제미나이</option>
+                  <option value="chatgpt">챗지피티</option>
+                </select>
+              </label>
               <label class="sr-only" for="desk-input">지시 내용</label>
               <textarea
                 id="desk-input"
@@ -80,7 +100,7 @@
                 maxlength="8000"
               ></textarea>
               <div class="row-between">
-                <p class="hint">한 번 묻고 한 번 답해요.</p>
+                <p class="hint">한 번 묻고 한 번 답해요. <b>전체</b>를 고르면 5명이 각자 답해요.</p>
                 <button id="desk-send" class="send-btn" type="button">보내기</button>
               </div>
             </article>
@@ -122,8 +142,12 @@
                 <label id="room-target-wrap" class="target-wrap">
                   <span>받는 사람</span>
                   <select id="room-target" class="select">
+                    <option value="all">전체 (5자 토론)</option>
                     <option value="pickle">피클 AI</option>
                     <option value="muse">메타 뮤즈</option>
+                    <option value="claude">클로드</option>
+                    <option value="gemini">제미나이</option>
+                    <option value="chatgpt">챗지피티</option>
                   </select>
                 </label>
               </div>

@@ -15,6 +15,13 @@
   --line: #e5e7eb;
   --bg: #f4f5f8;
   --card: #ffffff;
+  /* 5자 토론: 클로드 · 제미나이 · 챗지피티 말풍선 색 */
+  --peach: #ffe6d5;
+  --peach-ink: #7c2d12;
+  --sky: #dbeafe;
+  --sky-ink: #1e3a8a;
+  --teal: #ccfbf1;
+  --teal-ink: #115e59;
   --shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 8px 24px rgba(16, 24, 40, 0.06);
   --radius: 16px;
   --maxw: 760px;
@@ -958,5 +965,205 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* ------------------------------------------------------- agents status bar */
+
+.agents-bar {
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+
+.agents-inner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 8px 16px;
+}
+
+.agents-label {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--sub);
+  white-space: nowrap;
+}
+
+.agents-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+  padding: 1px 0;
+}
+
+.agent-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.agent-chip .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #cbd2dc;
+}
+
+.agent-chip.is-on {
+  background: #f4fdf8;
+  border-color: #d7f0e3;
+  color: var(--ink);
+}
+
+.agent-chip.is-on .dot {
+  background: #10b981;
+}
+
+.agent-chip.is-off {
+  background: #f7f8fa;
+  color: #9aa1ad;
+}
+
+.agent-chip.is-off .dot {
+  background: #d7dbe3;
+}
+
+.agent-chip.is-off .agent-glyph {
+  opacity: 0.55;
+}
+
+/* ------------------------------------------------- 5자 토론: 말풍선 색상 */
+
+.avatar.claude {
+  background: var(--peach);
+  box-shadow: inset 0 0 0 1px rgba(194, 65, 12, 0.22);
+}
+
+.avatar.gemini {
+  background: var(--sky);
+  box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.22);
+}
+
+.avatar.chatgpt {
+  background: var(--teal);
+  box-shadow: inset 0 0 0 1px rgba(13, 148, 136, 0.22);
+}
+
+.bubble.claude {
+  background: var(--peach);
+  color: var(--peach-ink);
+  border-bottom-left-radius: 6px;
+}
+
+.bubble.gemini {
+  background: var(--sky);
+  color: var(--sky-ink);
+  border-bottom-left-radius: 6px;
+}
+
+.bubble.chatgpt {
+  background: var(--teal);
+  color: var(--teal-ink);
+  border-bottom-left-radius: 6px;
+}
+
+.chip.claude {
+  background: var(--peach);
+  color: var(--peach-ink);
+}
+
+.chip.gemini {
+  background: var(--sky);
+  color: var(--sky-ink);
+}
+
+.chip.chatgpt {
+  background: var(--teal);
+  color: var(--teal-ink);
+}
+
+.panel-head {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 92%;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f4f5f8;
+}
+
+.panel-chip {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 11.5px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.panel-topic {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #374151;
+  word-break: break-word;
+}
+
+.turn-chip.panel {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.relay-badge.panel {
+  border-style: solid;
+  background: #f6f7fb;
+}
+
+.target-wrap.desk-target {
+  display: flex;
+  margin-bottom: 10px;
+}
+
+.target-wrap.desk-target .select {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 480px) {
+  .agents-inner {
+    padding: 7px 12px;
+    gap: 6px 8px;
+  }
+
+  .agent-chip {
+    font-size: 11px;
+    padding: 4px 8px;
+    gap: 4px;
+  }
+
+  .agent-chip .dot {
+    width: 6px;
+    height: 6px;
+  }
+
+  .panel-head {
+    max-width: 100%;
   }
 }
